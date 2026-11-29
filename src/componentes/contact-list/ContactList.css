@@ -1,0 +1,116 @@
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.contact-card:hover {
+  background-color: #f0f2f5;
+}
+
+.contact-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.contact-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.contact-card__name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contact-card__time {
+  font-size: 0.78rem;
+  color: #667781;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.contact-card__message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #54656f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-card:hover {
+  background-color: #f0f2f5;
+}
+
+.contact-card__name {
+  color: #111b21;
+}
+
+.contact-card__time,
+.contact-card__message {
+  color: #667781;
+}
+
+@media (max-width: 480px) {
+  .contact-list {
+    padding: 8px;
+  }
+
+  .contact-card {
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .contact-card__avatar {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (min-width: 768px) {
+  .contact-list {
+    width: 340px;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  .contact-list {
+    width: 380px;
+  }
+}
+
+@media (min-width: 2000px) {
+  .contact-list {
+    width: 420px;
+  }
+}

@@ -3,7 +3,9 @@ import Sidebar from "../componentes/sidebar/Sidebar";
 
 export default function HomeScreen() {
     return (
-        <div>
+        <div className="home-screen">
+      <Navbar />
+        
             <Sidebar/>
         </div>
     )

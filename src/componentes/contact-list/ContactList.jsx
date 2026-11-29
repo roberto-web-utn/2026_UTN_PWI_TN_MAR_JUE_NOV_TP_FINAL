@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 
 import { Link } from 'react-router'
 import { ContactContext } from '../../context/ContactContext'
+import './ContactList.css'
 
 export default function ContactList() {
 
@@ -32,16 +33,25 @@ export default function ContactList() {
         let ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
         contactListJSX.push(
             //Usamos el id del contacto como clave unica de cada tarjeta (React pide esto)
-            <Link key={contact.id} to={'/contact/' + contact.id} >
-                <h2>{contact.nombre}</h2>
-                <p>{ultimo_mensaje}</p>
-                <div>{contact.ultima_conexion}</div>
+            <Link className="contact-card" key={contact.id} to={'/contact/' + contact.id} >
+                <img
+                    src={contact.avatar}
+                    alt={`Foto de ${contact.nombre}`}
+                    className="contact-card__avatar"
+                />
+                <div className="contact-card__body">
+                    <div className="contact-card__top">
+                        <h2 className="contact-card__name">{contact.nombre}</h2>
+                        <span className="contact-card__time">{contact.ultima_conexion}</span>
+                    </div>
+               <p className="contact-card__message">{ultimo_mensaje}</p>
+                </div>
             </Link>
         )
     }
     //Renderizamos
     return (
-        <div>
+        <div className="contact-list">
             {contactListJSX}
         </div>
     )

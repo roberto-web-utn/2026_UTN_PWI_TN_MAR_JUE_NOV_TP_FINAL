@@ -12,6 +12,7 @@ export function ContactContextProvider(props) {
         {
             nombre: 'Pepe',
             id: 1,
+            avatar: '/avatars/pepe.png',
             ultima_conexion: 'Hoy 17:30',
             estado: 'Baila y se feliz que la vida es una.',
             mensajes: [
@@ -38,6 +39,7 @@ export function ContactContextProvider(props) {
         {
             nombre: 'Maria',
             id: 2,
+            avatar: '/avatars/maria.png',
             ultima_conexion: 'Hoy 14:30',
             estado: 'Siempre de dia',
             mensajes: [

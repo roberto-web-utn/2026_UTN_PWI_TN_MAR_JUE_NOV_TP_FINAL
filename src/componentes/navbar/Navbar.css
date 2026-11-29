@@ -1,0 +1,88 @@
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 28px;
+  background-color: #008069;
+  border-bottom: 1px solid #006d59;
+}
+.navbar__brand {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e9edef;
+}
+
+.navbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar__links a {
+  color: #e9edef;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.navbar__links a:hover {
+  background-color: #006d59;
+}
+
+/* Ajuste en 320px o pantallas muy angostas para que quepa todo sin cortarse */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .navbar__links {
+    gap: 6px;
+  }
+
+  .navbar__links a,
+  .navbar button {
+    padding: 5px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Escritorio estándar: vuelve a una fila cómoda */
+@media (min-width: 768px) {
+  .navbar {
+    flex-wrap: nowrap;
+    padding: 12px 24px;
+  }
+
+  .navbar__links a,
+  .navbar button {
+    padding: 8px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Pantallas extra anchas (hasta 2000px): evita que se estire demasiado */
+@media (min-width: 1440px) {
+  .navbar {
+    padding: 14px 36px;
+  }
+}
+
+@media (min-width: 2000px) {
+  .navbar {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 16px 48px;
+  }
+
+  .navbar__links a,
+  .navbar button {
+    padding: 10px 18px;
+    font-size: 1.05rem;
+  }
+}

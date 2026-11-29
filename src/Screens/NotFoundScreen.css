@@ -1,0 +1,32 @@
+.not-found-screen {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+.not-found-screen h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111b21;
+}
+
+.not-found-screen a {
+  display: inline-block;
+  background-color: #00a884;
+  color: #111b21;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.not-found-screen a:hover {
+  background-color: #06cf9c;
+}

@@ -1,0 +1,50 @@
+.sidebar {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.whatsapp-title {
+  text-align: center;
+  margin: 16px 0;
+  font-size: 2rem;
+}
+
+.whatsapp-title {
+  color: #008069;
+}
+
+@media (max-width: 480px) {
+  .whatsapp-title {
+    font-size: 1.5rem;
+    margin: 12px 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    max-width: 340px;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1440px) {
+  .sidebar {
+    max-width: 380px;
+  }
+
+  .whatsapp-title {
+    font-size: 2.25rem;
+    margin: 20px 0;
+  }
+}
+
+@media (min-width: 2000px) {
+  .sidebar {
+    max-width: 420px;
+  }
+
+  .whatsapp-title {
+    font-size: 2.5rem;
+    margin: 24px 0;
+  }
+}
