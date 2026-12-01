@@ -17,6 +17,7 @@ export default function App() {
         path='/home' 
         element={<HomeScreen/>}
       />
+      <Route path='/' element={<HomeScreen/>} />
       <Route 
         path='/login' 
         element={<LoginScreen/>}
