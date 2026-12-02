@@ -4,6 +4,66 @@ import { createContext, useState } from "react"
 //Creamos el contexto
 export const ContactContext = createContext()
 
+// Avatares disponibles según el género del nombre
+const AVATARES_MASCULINOS = [
+    '/avatars/pepe.png',
+    '/avatars/jose.png',
+    '/avatars/juan.png',
+    '/avatars/oscar.png',
+    '/avatars/pablo.png',
+    '/avatars/pedro.png'
+]
+
+const AVATARES_FEMENINOS = [
+    '/avatars/maria.png',
+    '/avatars/laura.png',
+    '/avatars/patricia.png',
+    '/avatars/silvia.png'
+]
+
+const AVATAR_POR_DEFECTO = '/avatars/usuario.svg'
+
+// Nombres que no siguen la regla de la terminación (a = femenino, o = masculino)
+const NOMBRES_FEMENINOS = new Set([
+    'luz', 'sol', 'carmen', 'pilar', 'rocio', 'ines', 'belen', 'mercedes',
+    'raquel', 'isabel', 'beatriz', 'nuria', 'esther', 'miriam', 'abril'
+])
+
+const NOMBRES_MASCULINOS = new Set([
+    'jose', 'juan', 'pedro', 'pablo', 'oscar', 'pepe', 'jesus', 'angel',
+    'rafael', 'joaquin', 'tomas', 'nicolas', 'andres', 'matias', 'lucas',
+    'diego', 'franco', 'bruno', 'gonzalo', 'ignacio', 'agustin'
+])
+
+// Deducimos el género a partir del nombre y elegimos un avatar al azar del grupo
+function obtenerAvatarPorNombre(nombre) {
+    const nombreNormalizado = nombre
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+
+    if (!nombreNormalizado) return AVATAR_POR_DEFECTO
+
+    let esFemenino
+
+    if (NOMBRES_FEMENINOS.has(nombreNormalizado)) {
+        esFemenino = true
+    } else if (NOMBRES_MASCULINOS.has(nombreNormalizado)) {
+        esFemenino = false
+    } else if (nombreNormalizado.endsWith('a')) {
+        esFemenino = true
+    } else if (nombreNormalizado.endsWith('o')) {
+        esFemenino = false
+    } else {
+        return AVATAR_POR_DEFECTO
+    }
+
+    const avatares = esFemenino ? AVATARES_FEMENINOS : AVATARES_MASCULINOS
+    const indice = Math.floor(Math.random() * avatares.length)
+    return avatares[indice]
+}
+
 
 //Creamos el componente proveedor de contexto
 export function ContactContextProvider(props) {
@@ -430,10 +490,46 @@ export function ContactContextProvider(props) {
         )
     }
 
+    function addContact({ nombre, estado = '', avatar }) {
+        const nombreLimpio = nombre.trim()
+        if (!nombreLimpio) return
+
+        // Si no nos pasan un avatar, lo elegimos según el nombre
+        const avatarAsignado = avatar || obtenerAvatarPorNombre(nombreLimpio)
+
+        setContacts((contactosActuales) => {
+            // Generamos un id que no colisione con los existentes
+            const ids = contactosActuales.map((contact) => Number(contact.id) || 0)
+            const nuevoId = ids.length > 0 ? Math.max(...ids) + 1 : 1
+
+            const nuevoContacto = {
+                id: nuevoId,
+                nombre: nombreLimpio,
+                avatar: avatarAsignado,
+                ultima_conexion: 'Hoy',
+                estado: estado.trim(),
+                mensajes: []
+            }
+
+            // Lo agregamos al principio para que se vea sin scrollear
+            return [nuevoContacto, ...contactosActuales]
+        })
+    }
+
+    function deleteContact(contactId) {
+        setContacts((contactosActuales) =>
+            contactosActuales.filter(
+                (contact) => String(contact.id) !== String(contactId)
+            )
+        )
+    }
+
     const providerValues = {
         contacts: contacts,
         getContactById: getContactById,
-        addMessage: addMessage
+        addMessage: addMessage,
+        addContact: addContact,
+        deleteContact: deleteContact
     }
 
 

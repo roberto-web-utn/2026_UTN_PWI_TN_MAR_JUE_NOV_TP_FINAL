@@ -44,10 +44,8 @@
 .contact-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  text-decoration: none;
-  color: inherit;
+  gap: 6px;
+  padding-right: 6px;
   border-radius: 8px;
   box-sizing: border-box;
   transition: background-color 0.15s ease;
@@ -59,6 +57,17 @@
 
 .contact-card--active {
   background-color: #2a3942;
+}
+
+.contact-card__link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 10px 12px;
+  text-decoration: none;
+  color: inherit;
 }
 
 .contact-card__avatar {
@@ -107,13 +116,42 @@
   text-overflow: ellipsis;
 }
 
+.contact-card__delete {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #8696a0;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-card__delete:hover,
+.contact-card__delete:focus-visible {
+  background-color: rgba(240, 68, 56, 0.15);
+  color: #f04438;
+  outline: none;
+}
+
 @media (max-width: 480px) {
   .contact-list {
     padding: 8px;
   }
 
   .contact-card {
-    padding: 8px;
+    padding-right: 4px;
+    gap: 2px;
+  }
+
+  .contact-card__link {
+    padding: 8px 0 8px 8px;
     gap: 10px;
   }
 
