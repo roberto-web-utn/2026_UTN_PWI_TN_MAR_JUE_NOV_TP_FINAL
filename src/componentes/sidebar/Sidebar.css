@@ -1,6 +1,10 @@
 .sidebar {
   width: 100%;
+  height: 100%;
   box-sizing: border-box;
+  overflow-y: auto;
+  background-color: #111b21;
+  border-right: 1px solid #202c33;
 }
 
 .whatsapp-title {
@@ -10,7 +14,7 @@
 }
 
 .whatsapp-title {
-  color: #008069;
+  color: #00a884;
 }
 
 @media (max-width: 480px) {

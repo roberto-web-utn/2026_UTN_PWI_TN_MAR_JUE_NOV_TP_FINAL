@@ -1,0 +1,20 @@
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+}
+
+.contact-detail--empty {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: #8696a0;
+}
+
+.contact-detail--empty a {
+  color: #00a884;
+}

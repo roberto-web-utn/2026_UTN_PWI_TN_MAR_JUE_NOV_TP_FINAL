@@ -1,0 +1,24 @@
+.no-contact-selected {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background-color: #0b141a;
+}
+
+.no-contact-selected__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  color: #e9edef;
+}
+
+.no-contact-selected__text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #8696a0;
+}

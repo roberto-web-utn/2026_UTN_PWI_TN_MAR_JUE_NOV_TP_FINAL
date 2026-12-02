@@ -1,0 +1,82 @@
+.contact-profile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: #0b141a;
+}
+
+.contact-profile__back {
+  align-self: flex-start;
+  color: #00a884;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.contact-profile__back:hover {
+  background-color: #202c33;
+}
+
+.contact-profile__card {
+  align-self: center;
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 24px;
+  border-radius: 12px;
+  background-color: #111b21;
+  border: 1px solid #202c33;
+  text-align: center;
+}
+
+.contact-profile__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contact-profile__name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #e9edef;
+}
+
+.contact-profile__data {
+  width: 100%;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.contact-profile__data dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8696a0;
+}
+
+.contact-profile__data dd {
+  margin: 2px 0 0;
+  color: #e9edef;
+}
+
+.contact-profile--empty {
+  align-items: center;
+  justify-content: center;
+  color: #8696a0;
+  text-align: center;
+}
+
+.contact-profile--empty a {
+  color: #00a884;
+}

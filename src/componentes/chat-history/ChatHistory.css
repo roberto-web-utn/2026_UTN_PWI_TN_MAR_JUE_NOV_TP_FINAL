@@ -1,0 +1,17 @@
+.chat-history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px clamp(12px, 4vw, 64px);
+  background-color: #0b141a;
+  scrollbar-color: #374248 transparent;
+}
+
+.chat-history__empty {
+  margin: auto;
+  color: #8696a0;
+  font-size: 0.9rem;
+}

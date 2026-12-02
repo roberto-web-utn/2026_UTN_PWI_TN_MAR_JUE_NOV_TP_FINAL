@@ -1,8 +1,17 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 
-import { Link } from 'react-router'
+import { NavLink } from 'react-router'
 import { ContactContext } from '../../context/ContactContext'
 import './ContactList.css'
+
+//Pasamos el texto a minusculas y le quitamos las tildes
+//Asi "maria" encuentra a "María" y "pepe" a "PEPE"
+function normalizar(texto) {
+    return texto
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+}
 
 export default function ContactList() {
 
@@ -14,26 +23,36 @@ export default function ContactList() {
     */
     //Consumimos el estado global de ContactContext
     const result = useContext(ContactContext)
-    console.log (result)
     //Utilizamos especificamente la lista de contactos
     const contacts = result.contacts
 
+    //Texto que el usuario escribe en el buscador (estado local del componente)
+    const [busqueda, setBusqueda] = useState('')
 
-    //Si la lista de contactos esta vacia dar x mensaje
-    if(contacts.length === 0){
-        return <span>No hay contactos agregados</span>
-    }
+    //Filtramos los contactos por nombre a medida que se escribe
+    const busquedaNormalizada = normalizar(busqueda.trim())
+    const contactosFiltrados = contacts.filter((contact) =>
+        normalizar(contact.nombre).includes(busquedaNormalizada)
+    )
 
-    //SINO
     //Generamos una lista de contactos JSX (tarjetas)
     const contactListJSX = []
 
-    //Por cada contacto vamos llenando la lista de tarjetas 
-    for(const contact of contacts){
-        let ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
+    //Por cada contacto filtrado vamos llenando la lista de tarjetas 
+    for(const contact of contactosFiltrados){
+        const ultimo_mensaje = contact.mensajes.length > 0
+            ? contact.mensajes[contact.mensajes.length - 1].contenido
+            : 'Sin mensajes'
+
         contactListJSX.push(
             //Usamos el id del contacto como clave unica de cada tarjeta (React pide esto)
-            <Link className="contact-card" key={contact.id} to={'/contact/' + contact.id} >
+            <NavLink
+                className={({ isActive }) =>
+                    `contact-card${isActive ? ' contact-card--active' : ''}`
+                }
+                key={contact.id}
+                to={'/contact/' + contact.id}
+            >
                 <img
                     src={contact.avatar}
                     alt={`Foto de ${contact.nombre}`}
@@ -46,13 +65,33 @@ export default function ContactList() {
                     </div>
                <p className="contact-card__message">{ultimo_mensaje}</p>
                 </div>
-            </Link>
+            </NavLink>
         )
     }
+
+    //Mensaje segun el caso: no hay contactos o el buscador no encontro coincidencias
+    let contenidoLista
+
+    if(contacts.length === 0){
+        contenidoLista = <span>No hay contactos agregados</span>
+    } else if(contactosFiltrados.length === 0){
+        contenidoLista = <p className="contact-list__empty">No se encontraron contactos</p>
+    } else {
+        contenidoLista = contactListJSX
+    }
+
     //Renderizamos
     return (
         <div className="contact-list">
-            {contactListJSX}
+            <input
+                type="search"
+                className="contact-list__search"
+                placeholder="Buscar contactos"
+                aria-label="Buscar contactos por nombre"
+                value={busqueda}
+                onChange={(event) => setBusqueda(event.target.value)}
+            />
+            {contenidoLista}
         </div>
     )
 }

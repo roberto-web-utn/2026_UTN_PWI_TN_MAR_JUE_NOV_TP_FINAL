@@ -1,0 +1,65 @@
+.message-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 16px;
+  background-color: #202c33;
+  border-top: 1px solid #111b21;
+  flex-shrink: 0;
+}
+
+.message-form__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.message-form__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 120px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #2a3942;
+  color: #e9edef;
+  font: inherit;
+  resize: none;
+}
+
+.message-form__input::placeholder {
+  color: #8696a0;
+}
+
+.message-form__input:focus {
+  outline: 2px solid #00a884;
+  outline-offset: 0;
+}
+
+.message-form__button {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 999px;
+  background-color: #00a884;
+  color: #111b21;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.message-form__button:hover:not(:disabled) {
+  background-color: #06cf9c;
+}
+
+.message-form__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.message-form__error {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #f15c6d;
+}

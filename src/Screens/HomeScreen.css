@@ -1,0 +1,43 @@
+.home-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #111b21;
+}
+
+.home-screen__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #0b141a;
+}
+
+/* Mobile: solo la lista en "/" y solo el chat en "/contact/:id" */
+@media (max-width: 767px) {
+  .home-screen:not(.home-screen--detail) .chat-panel {
+    display: none;
+  }
+
+  .home-screen--detail .sidebar {
+    display: none;
+  }
+}
+
+/* Pantallas extra anchas: limitamos el ancho total para que
+   la Navbar y el contenido queden alineados (máx. 2000px) */
+@media (min-width: 2000px) {
+  .home-screen {
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+}

@@ -27,17 +27,14 @@ const contact_selected = contactContextValues?.getContactById
     ? contactContextValues.getContactById(parametros_url.contact_id)
     : null
 
-
-
-    // const contactContextValues = useContext(ContactContext)
-    // const contact_selected = contactContextValues.getContactById(
-    //     parametros_url.contact_id
-    // )
+    // Delegamos el alta de mensajes al estado global de contactos
+    const addMessage = contactContextValues?.addMessage
 
     console.log(contact_selected)
 
     const providerValues = {
-        contact_selected: contact_selected
+        contact_selected: contact_selected,
+        addMessage: addMessage
     }
     return (
         <ContactDetailContext.Provider
