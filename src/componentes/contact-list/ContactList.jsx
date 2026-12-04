@@ -144,7 +144,9 @@ export default function ContactList() {
                     value={busqueda}
                     onChange={(event) => setBusqueda(event.target.value)}
                 />
-                {contenidoLista}
+                <div className="contact-list__items">
+                    {contenidoLista}
+                </div>
             </div>
 
             <ConfirmModal

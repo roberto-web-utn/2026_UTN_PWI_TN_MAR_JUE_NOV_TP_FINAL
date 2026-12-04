@@ -2,7 +2,9 @@
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background-color: #111b21;
   border-right: 1px solid #202c33;
 }
@@ -11,6 +13,7 @@
   text-align: center;
   margin: 16px 0;
   font-size: 2rem;
+  flex-shrink: 0;
 }
 
 .whatsapp-title {

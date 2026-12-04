@@ -5,10 +5,40 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+:root {
+  color-scheme: dark;
+}
+
 body {
   background-color: #111b21;
   color: #e9edef;
   min-height: 100vh;
+}
+
+/* Barra de scroll acorde al tema oscuro (evita la barra blanca por defecto) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #374248 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #374248;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #4a565e;
 }
 
 
