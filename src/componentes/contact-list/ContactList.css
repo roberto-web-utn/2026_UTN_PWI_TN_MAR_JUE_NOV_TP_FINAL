@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 12px;
+  padding: 0 12px 12px;
   width: 100%;
   box-sizing: border-box;
 }
@@ -10,13 +10,13 @@
 .contact-list__search {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 14px;
+  padding: 10px 12px;
   border: 1px solid transparent;
   border-radius: 8px;
   background-color: #202c33;
   color: #e9edef;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   outline: none;
   transition: border-color 0.15s ease;
 }
@@ -142,7 +142,7 @@
 
 @media (max-width: 480px) {
   .contact-list {
-    padding: 8px;
+    padding: 0 8px 8px;
   }
 
   .contact-card {

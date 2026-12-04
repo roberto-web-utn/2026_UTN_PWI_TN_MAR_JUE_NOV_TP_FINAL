@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react'
 
 import { NavLink, useLocation, useNavigate } from 'react-router'
 import { ContactContext } from '../../context/ContactContext'
+import ConfirmModal from '../confirm-modal/ConfirmModal'
 import './ContactList.css'
 
 //Pasamos el texto a minusculas y le quitamos las tildes
@@ -33,23 +34,36 @@ export default function ContactList() {
     //Texto que el usuario escribe en el buscador (estado local del componente)
     const [busqueda, setBusqueda] = useState('')
 
+    // Contacto que se quiere eliminar: mientras no sea null, se muestra el modal
+    const [contactoAEliminar, setContactoAEliminar] = useState(null)
+
     function handleDelete(event, contact) {
         // Evitamos que el click navegue al detalle del contacto
         event.preventDefault()
         event.stopPropagation()
 
-        if (!window.confirm(`¿Eliminar el contacto "${contact.nombre}"?`)) return
+        // Abrimos el modal de confirmación en lugar del cartel del navegador
+        setContactoAEliminar(contact)
+    }
 
-        deleteContact(contact.id)
+    function handleConfirmarEliminacion() {
+        if (!contactoAEliminar) return
 
         // Si estabamos viendo ese contacto (o su perfil), volvemos al inicio
         const estaAbierto =
-            location.pathname === `/contact/${contact.id}` ||
-            location.pathname.startsWith(`/contact/${contact.id}/`)
+            location.pathname === `/contact/${contactoAEliminar.id}` ||
+            location.pathname.startsWith(`/contact/${contactoAEliminar.id}/`)
+
+        deleteContact(contactoAEliminar.id)
+        setContactoAEliminar(null)
 
         if (estaAbierto) {
             navigate('/')
         }
+    }
+
+    function handleCancelarEliminacion() {
+        setContactoAEliminar(null)
     }
 
     //Filtramos los contactos por nombre a medida que se escribe
@@ -120,16 +134,28 @@ export default function ContactList() {
 
     //Renderizamos
     return (
-        <div className="contact-list">
-            <input
-                type="search"
-                className="contact-list__search"
-                placeholder="Buscar contactos"
-                aria-label="Buscar contactos por nombre"
-                value={busqueda}
-                onChange={(event) => setBusqueda(event.target.value)}
+        <>
+            <div className="contact-list">
+                <input
+                    type="search"
+                    className="contact-list__search"
+                    placeholder="Buscar contactos"
+                    aria-label="Buscar contactos por nombre"
+                    value={busqueda}
+                    onChange={(event) => setBusqueda(event.target.value)}
+                />
+                {contenidoLista}
+            </div>
+
+            <ConfirmModal
+                open={contactoAEliminar !== null}
+                title="Eliminar contacto"
+                message={`¿Eliminar el contacto "${contactoAEliminar?.nombre ?? ''}"?`}
+                confirmLabel="Eliminar"
+                cancelLabel="Cancelar"
+                onConfirm={handleConfirmarEliminacion}
+                onCancel={handleCancelarEliminacion}
             />
-            {contenidoLista}
-        </div>
+        </>
     )
 }

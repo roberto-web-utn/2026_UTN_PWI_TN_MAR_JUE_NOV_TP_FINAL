@@ -1,0 +1,72 @@
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.confirm-modal__dialog {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #202c33;
+  color: #e9edef;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.confirm-modal__title {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.confirm-modal__message {
+  margin-bottom: 24px;
+  color: #8696a0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.confirm-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-modal__button {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.confirm-modal__button--cancel {
+  background-color: transparent;
+  color: #e9edef;
+}
+
+.confirm-modal__button--cancel:hover {
+  background-color: #2a3942;
+}
+
+.confirm-modal__button--confirm {
+  background-color: #f04438;
+  color: #ffffff;
+}
+
+.confirm-modal__button--confirm:hover {
+  background-color: #d92d20;
+}
+
+.confirm-modal__button:focus-visible {
+  outline: 2px solid #00a884;
+  outline-offset: 2px;
+}
